@@ -1,7 +1,29 @@
+# Playify - Docker Compose / Portainer stack.
+#
+# Builds the bot straight from GitHub, so no files need to be on the host.
+# Settings come from environment variables (Portainer: "Environment variables"
+# section of the stack, or a .env file next to this file for plain compose).
+#
+# Persistent data (database, settings, YouTube cookies) lives in the
+# "playify-data" volume, mounted at /app/data. Put cookies_1.txt ... cookies_5.txt
+# in that folder to get past YouTube's "Sign in to confirm you're not a bot".
+
 services:
-  playify-discord-bot:
-    env_file: .env
+  playify:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: https://github.com/landonhalley/playify.git#main
+    image: playify:latest
+    container_name: playify
     restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set DISCORD_TOKEN}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      GENIUS_TOKEN: ${GENIUS_TOKEN:-}
+      PYTHONUNBUFFERED: "1"
+      TZ: ${TZ:-UTC}
+    volumes:
+      - playify-data:/app/data
+
+volumes:
+  playify-data:

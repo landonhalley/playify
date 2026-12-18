@@ -113,7 +113,11 @@ async def run_ydl_with_low_priority(
 
     # This is now the ONLY logic for cookies in this function.
     if specific_cookie_file:
+        # Look in data/ first (persistent volume in Docker), then the project root.
         cookies_file_to_use = str(PROJECT_ROOT / specific_cookie_file)
+        data_cookie = DATA_DIR / specific_cookie_file
+        if data_cookie.exists():
+            cookies_file_to_use = str(data_cookie)
         if not os.path.exists(cookies_file_to_use):
             logger.error(
                 f"Specified cookie file {cookies_file_to_use} not found! Aborting cookie use for this request."

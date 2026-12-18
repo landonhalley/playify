@@ -105,6 +105,16 @@ Playify natively supports Linux with an automated setup script.
 </details>
 
 <details>
+<summary><b>[ docker / portainer ]</b></summary>
+
+1. In Portainer, go to **Stacks → Add stack**, choose **Web editor** and paste [`docker-compose.yml`](docker-compose.yml).
+2. Under **Environment variables**, add `DISCORD_TOKEN` (and optionally `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `GENIUS_TOKEN`).
+3. Deploy. The image is built straight from this repository.
+
+Data and YouTube cookies (`cookies_1.txt` ... `cookies_5.txt`) live in the `playify-data` volume. To update, redeploy the stack with **Re-pull image and redeploy** / rebuild enabled.
+</details>
+
+<details>
 <summary><b>[ pterodactyl / pelican panel ]</b></summary>
 
 1. Import [`pterodactyl/egg-playify.json`](pterodactyl/egg-playify.json) into your panel.
